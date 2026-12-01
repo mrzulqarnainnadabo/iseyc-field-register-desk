@@ -90,7 +90,7 @@ The existing ISEYC × TIRNGAN application, data, credentials and domain must rem
 - The guided reflection takes one question at a time, shows progress, supports mobile layouts and does not request attendee names or contact details.
 - Reflections capture takeaways, personal discoveries, intended next actions, experience rating, what resonated, suggestions and future topic requests.
 - Testimonials are optional. The database records a separate explicit consent checkbox; staff must not publish testimonials without it.
-- Anonymous interest in a 30-day reflection is recorded, but no reminder/contact workflow is implied because no identifying contact details are collected.
+- A separate 30-day reflection page opens on 29 December 2026. It captures progress, action updates, obstacles and support needs anonymously, using the same feedback data source. No reminder/contact workflow is implied because no identifying contact details are collected.
 - The existing GTG Feedback data source was extended in place; existing fields and records were preserved. No new database or paid service was introduced.
 - /api/staff/feedback requires the existing signed staff session and returns anonymous reflection content only.
 - Staff reflection review is separate from guest registration operations and supports CSV export.
