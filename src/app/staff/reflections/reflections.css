@@ -31,7 +31,7 @@
  .reflection-review-actions { margin-top:18px; }
  .reflection-review-metrics { grid-template-columns:1fr 1fr; }
  .reflection-review-metrics article:nth-child(3) { padding-left:0; border-left:0; border-top:1px solid var(--line); }
- .reflection-review-metrics article:nth-child(4) { border-top:1px solid var(--line); }
+ .reflection-review-metrics article:nth-child(4) { border-top:1px solid var(--line); }\n .reflection-review-metrics article:nth-child(5) { padding-left:0; border-left:0; border-top:1px solid var(--line); }
  .reflection-review-detail { display:block; padding:0 3% 18px; }
  .reflection-review-detail section { margin:0 0 18px; }
 }
