@@ -3,7 +3,7 @@
 .reflection-review-head h1 { margin:0; font-family:var(--serif); font-size:clamp(38px,5vw,58px); font-weight:400; line-height:1.05; letter-spacing:-.05em; }
 .reflection-review-head p:not(.eyebrow) { max-width:600px; color:var(--muted); font-size:12px; line-height:1.8; }
 .reflection-review-actions { display:flex; flex-wrap:wrap; gap:10px; }
-.reflection-review-metrics { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:24px 0 34px; }
+.reflection-review-metrics { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:24px 0 34px; }
 .reflection-review-metrics article { padding:20px 16px 20px 0; display:flex; flex-direction:column; gap:6px; }
 .reflection-review-metrics article + article { padding-left:20px; border-left:1px solid var(--line); }
 .reflection-review-metrics span { color:var(--muted); font-size:8px; letter-spacing:.15em; }
