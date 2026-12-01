@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type Answers = { reflection: string; actionUpdate: string; obstacles: string; supportNeeded: string };
@@ -32,7 +33,7 @@ export function FollowUpForm() {
       setStatus("idle");
     }
   }
-  if (status === "success") return <section className="followup-success" role="status" aria-live="polite"><span>✓</span><p className="eyebrow">A month of becoming</p><h2>Your next chapter is still yours to write.</h2><p>Thank you for returning to your intention. Your anonymous reflection has been added to the event learning record.</p><a className="button button-primary" href="/">Return to the Reflection Room ↗</a></section>;
+  if (status === "success") return <section className="followup-success" role="status" aria-live="polite"><span>✓</span><p className="eyebrow">A month of becoming</p><h2>Your next chapter is still yours to write.</h2><p>Thank you for returning to your intention. Your anonymous reflection has been added to the event learning record.</p><Link className="button button-primary" href="/">Return to the Reflection Room ↗</Link></section>;
   return (
     <section className="followup-form" aria-labelledby="followup-title">
       <div className="followup-form-heading"><p className="eyebrow">A private moment with yourself</p><h2 id="followup-title">What has changed <em>since then?</em></h2><p>You left the gathering with a thought, a discovery or a promise to yourself. Take a moment to see what has happened since.</p></div>
