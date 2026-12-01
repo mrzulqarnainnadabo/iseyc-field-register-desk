@@ -37,3 +37,14 @@ export const feedbackSchema = z.object({
   path: ["testimonial"],
 });
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
+
+export const followUpSchema = z.object({
+  reflection: z.string().trim().max(1600, "Please keep your reflection under 1,600 characters").optional().default(""),
+  actionUpdate: z.string().trim().max(1200, "Please keep your update under 1,200 characters").optional().default(""),
+  obstacles: z.string().trim().max(1200, "Please keep this under 1,200 characters").optional().default(""),
+  supportNeeded: z.string().trim().max(1200, "Please keep this under 1,200 characters").optional().default(""),
+  clientSubmissionId: z.string().min(12).max(100).regex(/^GTG30-[A-Za-z0-9-]+$/),
+}).refine((value) => [value.reflection, value.actionUpdate, value.obstacles, value.supportNeeded].some((entry) => entry.length > 0), {
+  message: "Share at least one part of your 30-day reflection.",
+});
+export type FollowUpInput = z.infer<typeof followUpSchema>;
