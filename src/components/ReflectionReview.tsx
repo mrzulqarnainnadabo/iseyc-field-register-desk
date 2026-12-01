@@ -28,7 +28,8 @@ export function ReflectionReview() {
     finally { setLoading(false); }
   }
   useEffect(() => { void load(); }, []);
-  const initialReflections = items.filter((x) => !x.followUpSubmissionId);\n  const average = useMemo(() => initialReflections.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [initialReflections]);
+  const initialReflections = items.filter((x) => !x.followUpSubmissionId);
+  const average = useMemo(() => initialReflections.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [initialReflections]);
   const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);
   const followUps = items.filter((x) => x.followUpSubmissionId);
   function exportCsv() {
