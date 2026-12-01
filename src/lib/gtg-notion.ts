@@ -132,6 +132,7 @@ export type FeedbackRecord = {
   whatNext: string[]; whatNextNote: string; biggestTakeaway: string; personalDiscovery: string;
   nextAction: string; suggestions: string; futureTopics: string; testimonial: string;
   testimonialConsent: boolean; followUpConsent: boolean;
+  followUpReflection: string; followUpActionUpdate: string; followUpObstacles: string; followUpSupportNeeded: string; followUpSubmissionId: string;
 };
 export async function listFeedback(): Promise<FeedbackRecord[]> {
   const api = notion();
@@ -158,6 +159,11 @@ export async function listFeedback(): Promise<FeedbackRecord[]> {
         testimonial: text(p.Testimonial?.rich_text),
         testimonialConsent: Boolean(p["Testimonial Consent"]?.checkbox),
         followUpConsent: Boolean(p["30-Day Follow-up Consent"]?.checkbox),
+        followUpReflection: text(p["30-Day Reflection"]?.rich_text),
+        followUpActionUpdate: text(p["30-Day Action Update"]?.rich_text),
+        followUpObstacles: text(p["30-Day Obstacles"]?.rich_text),
+        followUpSupportNeeded: text(p["30-Day Support Needed"]?.rich_text),
+        followUpSubmissionId: text(p["30-Day Follow-up Submission ID"]?.rich_text),
       });
     }
     cursor = response.has_more ? response.next_cursor || undefined : undefined;
