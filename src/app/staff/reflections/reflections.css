@@ -35,3 +35,6 @@
  .reflection-review-detail { display:block; padding:0 3% 18px; }
  .reflection-review-detail section { margin:0 0 18px; }
 }
+
+.staff-header-links { display:flex; align-items:center; gap:24px; }
+@media(max-width:700px) { .staff-header-links { gap:12px; font-size:10px; } }
