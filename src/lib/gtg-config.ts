@@ -19,6 +19,7 @@ export const WHAT_NEXT = ["Follow-up gatherings", "A sisterhood / peer circle", 
 export function getPublicSiteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) return configured.replace(/\/$/, "");
+  if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL.replace(/\/$/, "");
   if (process.env.VERCEL_URL) return "https://" + process.env.VERCEL_URL;
-  return "https://fromgirlhoodtogreatness.vercel.app";
+  return "https://from-girlhood-to-greatness.onrender.com";
 }
