@@ -10,6 +10,7 @@ export function FollowUpForm() {
   const [answers, setAnswers] = useState<Answers>(initial);
   const [status, setStatus] = useState<"idle" | "saving" | "success">("idle");
   const [error, setError] = useState("");
+  const [submissionId] = useState(() => "GTG30-" + (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Date.now().toString(36)).toUpperCase());
   function update(key: keyof Answers, value: string) { setAnswers((current) => ({ ...current, [key]: value })); }
   async function submit() {
     if (!Object.values(answers).some((value) => value.trim())) {
@@ -18,12 +19,11 @@ export function FollowUpForm() {
     }
     setError("");
     setStatus("saving");
-    const token = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Date.now().toString(36);
     try {
       const response = await fetch("/api/feedback/follow-up", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, clientSubmissionId: "GTG30-" + token.toUpperCase() }),
+        body: JSON.stringify({ ...answers, clientSubmissionId: submissionId }),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || "Your reflection could not be saved. Please try again.");
