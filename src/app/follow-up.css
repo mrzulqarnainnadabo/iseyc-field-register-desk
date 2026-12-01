@@ -29,3 +29,10 @@
 .followup-success > p:not(.eyebrow) { color:var(--muted); font-size:12px; line-height:1.8; }
 .followup-success .button { margin-top:14px; }
 @media(max-width:680px) { .followup-hero { padding:60px 22px 76px; } .followup-locked { padding:25px 22px; } .followup-success { padding:25px 22px; } .reflection-header { padding:0 20px; } }
+
+.reflection-followup-invite { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:62px 10%; background:#f3eae5; }
+.reflection-followup-invite h2 { margin:0; font-family:var(--serif); font-size:clamp(34px,4vw,48px); font-weight:400; line-height:1.08; letter-spacing:-.045em; }
+.reflection-followup-invite h2 em { color:var(--plum); font-weight:400; }
+.reflection-followup-invite p:not(.eyebrow) { max-width:540px; color:var(--muted); font-size:12px; line-height:1.8; }
+.reflection-followup-invite .button { flex-shrink:0; border-color:var(--plum); color:var(--plum); background:transparent; }
+@media(max-width:680px) { .reflection-followup-invite { display:block; padding:52px 22px; } .reflection-followup-invite .button { margin-top:14px; } }
