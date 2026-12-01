@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   creator: GTG.organiser,
   publisher: GTG.organiser,
   icons: { icon: "/brand/empower-with-hafsat.jpg" },
-  robots: process.env.VERCEL_ENV === "production" ? { index: true, follow: true } : { index: false, follow: false },
+  robots: process.env.NODE_ENV === "production" ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "en_NG", url: siteUrl, siteName: "The Reflection Room", title: "The Reflection Room · From Girlhood to Greatness", description: "Her experience. Her growth. Her voice." },
   twitter: { card: "summary", title: "The Reflection Room · From Girlhood to Greatness", description: "Her experience. Her growth. Her voice." },
