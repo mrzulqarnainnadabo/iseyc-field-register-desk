@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./brand-overrides.css";
 import "./reflection.css";
+import "./follow-up.css";
 import { GTG, getPublicSiteUrl } from "@/lib/gtg-config";
 
 const siteUrl = getPublicSiteUrl();
