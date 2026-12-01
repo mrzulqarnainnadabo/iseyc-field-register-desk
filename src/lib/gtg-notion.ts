@@ -65,7 +65,7 @@ export async function createRegistration(input: RegistrationInput, channel: "Onl
   return { duplicate: null, pageId: page.id };
 }
 
-function richText(value: string) {
+function richText(value: string): Array<{ type: "text"; text: { content: string } }> {
   return value ? [{ type: "text", text: { content: value.slice(0, 1900) } }] : [];
 }
 export async function createFeedback(input: FeedbackInput) {
@@ -119,7 +119,7 @@ export async function listFeedback(): Promise<FeedbackRecord[]> {
       const p = page.properties as Record<string, any>;
       const text = (value: any) => (value || []).map((part: any) => part.plain_text || part.text?.content || "").join("");
       records.push({
-        id: page.id, createdAt: page.created_time,
+        id: page.id, createdAt: "created_time" in page ? page.created_time : "",
         rating: p["Overall Rating"]?.number ?? null,
         whatLanded: (p["What Landed"]?.multi_select || []).map((v: any) => v.name),
         whatLandedNote: text(p["What Landed Note"]?.rich_text),
