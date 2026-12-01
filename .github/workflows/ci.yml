@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/gtg-second-edition-review-build
+      - feat/gtg-reflection-room
   pull_request:
     branches:
       - feat/gtg-second-edition-continuation
@@ -58,7 +59,7 @@ jobs:
           done
           grep -q "From Girlhood" /tmp/gtg-home.html
           curl --fail --silent http://127.0.0.1:3000/staff | grep -q "From Girlhood"
-          curl --fail --silent http://127.0.0.1:3000/feedback | grep -q "feedback"
+          curl --silent --output /dev/null --write-out "%{http_code}" http://127.0.0.1:3000/feedback | grep -Eq "^(307|308)$"
           curl --fail --silent http://127.0.0.1:3000/api/register | grep -q '"configured":true'
           curl --fail --silent http://127.0.0.1:3000/api/staff/login | grep -q '"configured":true'
       - name: Browser QA
