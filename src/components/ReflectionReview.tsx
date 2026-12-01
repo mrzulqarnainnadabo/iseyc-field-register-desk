@@ -28,10 +28,10 @@ export function ReflectionReview() {
   }
   useEffect(() => { void load(); }, []);
   const average = useMemo(() => items.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [items]);
-  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);
+  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);\n  const followUps = items.filter((x) => x.followUpCreatedAt);
   function exportCsv() {
-    const headings = ["Submitted","Rating","What stayed","Biggest takeaway","Personal discovery","Next action","What landed note","What next","What next note","Suggestions","Future topics","Testimonial","Testimonial consent","30-day reflection interest"];
-    const rows = items.map((x) => [x.createdAt,x.rating ?? "",x.whatLanded.join("; "),x.biggestTakeaway,x.personalDiscovery,x.nextAction,x.whatLandedNote,x.whatNext.join("; "),x.whatNextNote,x.suggestions,x.futureTopics,x.testimonial,x.testimonialConsent,x.followUpConsent]);
+    const headings = ["Submitted","Rating","What stayed","Biggest takeaway","Personal discovery","Next action","What landed note","What next","What next note","Suggestions","Future topics","Testimonial","Testimonial consent","30-day reflection interest","30-day follow-up submitted","30-day reflection","30-day action update","30-day obstacles","30-day support needed"];
+    const rows = items.map((x) => [x.createdAt,x.rating ?? "",x.whatLanded.join("; "),x.biggestTakeaway,x.personalDiscovery,x.nextAction,x.whatLandedNote,x.whatNext.join("; "),x.whatNextNote,x.suggestions,x.futureTopics,x.testimonial,x.testimonialConsent,x.followUpConsent,Boolean(x.followUpCreatedAt),x.followUpReflection,x.followUpActionUpdate,x.followUpObstacles,x.followUpSupportNeeded]);
     const blob = new Blob(["\uFEFF" + [headings,...rows].map((r) => r.map(csv).join(",")).join("\r\n")], { type:"text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download="gtg-reflections-"+new Date().toISOString().slice(0,10)+".csv"; a.click(); URL.revokeObjectURL(url);
   }
@@ -40,7 +40,7 @@ export function ReflectionReview() {
   return (
     <div className="reflection-review">
       <div className="reflection-review-head"><div><p className="eyebrow">Empower with Hafsat · Restricted</p><h1>Attendee reflections</h1><p>Anonymous responses from the Reflection Room. Public sharing permission is tracked separately.</p></div><div className="reflection-review-actions"><button className="button button-outline" onClick={() => void load()}>↻ Refresh</button><button className="button button-primary" onClick={exportCsv} disabled={!items.length}>Export CSV ↗</button></div></div>
-      <div className="reflection-review-metrics"><article><span>REFLECTIONS</span><strong>{items.length}</strong></article><article><span>AVERAGE RATING</span><strong>{items.length && average ? average.toFixed(1) + "/5" : "—"}</strong></article><article><span>APPROVED TESTIMONIALS</span><strong>{testimonials.length}</strong></article><article><span>30-DAY INTEREST</span><strong>{items.filter((x) => x.followUpConsent).length}</strong></article></div>
+      <div className="reflection-review-metrics"><article><span>REFLECTIONS</span><strong>{items.length}</strong></article><article><span>AVERAGE RATING</span><strong>{items.length && average ? average.toFixed(1) + "/5" : "—"}</strong></article><article><span>APPROVED TESTIMONIALS</span><strong>{testimonials.length}</strong></article><article><span>30-DAY INTEREST</span><strong>{items.filter((x) => x.followUpConsent).length}</strong></article><article><span>30-DAY RETURNS</span><strong>{followUps.length}</strong></article></div>
       {items.length === 0 ? <div className="reflection-review-empty"><h2>No reflections yet.</h2><p>New anonymous submissions will appear here after they are saved.</p></div> :
         <div className="reflection-review-list">{items.map((x,index) => <article className="reflection-review-item" key={x.id}>
           <button className="reflection-review-toggle" onClick={() => setExpanded(expanded === x.id ? null : x.id)} aria-expanded={expanded === x.id}>
@@ -55,7 +55,7 @@ export function ReflectionReview() {
             {x.whatNextNote && <section><h3>Further thoughts</h3><p>{x.whatNextNote}</p></section>}
             {x.suggestions && <section><h3>Suggestions</h3><p>{x.suggestions}</p></section>}
             {x.futureTopics && <section><h3>Future topics</h3><p>{x.futureTopics}</p></section>}
-            {x.testimonial && <section><h3>Testimonial <span className={x.testimonialConsent ? "consent-approved" : "consent-private"}>{x.testimonialConsent ? "Approved for public sharing" : "Private — not approved for public sharing"}</span></h3><p>{x.testimonial}</p></section>}
+            {x.followUpReflection && <section><h3>30-day reflection</h3><p>{x.followUpReflection}</p></section>}\n            {x.followUpActionUpdate && <section><h3>30-day action update</h3><p>{x.followUpActionUpdate}</p></section>}\n            {x.followUpObstacles && <section><h3>30-day obstacles</h3><p>{x.followUpObstacles}</p></section>}\n            {x.followUpSupportNeeded && <section><h3>30-day support needed</h3><p>{x.followUpSupportNeeded}</p></section>}\n            {x.testimonial && <section><h3>Testimonial <span className={x.testimonialConsent ? "consent-approved" : "consent-private"}>{x.testimonialConsent ? "Approved for public sharing" : "Private — not approved for public sharing"}</span></h3><p>{x.testimonial}</p></section>}
             <p className="reflection-review-footnote">30-day reflection interest: {x.followUpConsent ? "Yes" : "No"} · Anonymous submission; no contact details collected.</p>
           </div>}
         </article>)}</div>}
