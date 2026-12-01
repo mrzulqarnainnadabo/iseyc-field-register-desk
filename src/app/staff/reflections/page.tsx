@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ReflectionReview } from "@/components/ReflectionReview";
+import "../staff.css";
 import "./reflections.css";
 
 export const metadata = { title: "Reflection review", robots: { index: false, follow: false } };
