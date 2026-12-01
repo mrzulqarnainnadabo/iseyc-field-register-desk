@@ -45,7 +45,7 @@ export default function HomePage() {
         <ReflectionForm />
       </section>
       <section className="reflection-closing"><p className="eyebrow">Beyond one afternoon</p><h2>Becoming her is a journey.<br /><em>Keep choosing yourself.</em></h2><p>Thank you for being part of From Girlhood to Greatness.</p><Image src="/brand/empower-with-hafsat.jpg" alt="Empower with Hafsat" width={76} height={76} /></section>
-      <footer className="reflection-footer"><span>Empower with Hafsat · From Girlhood to Greatness</span><span>In partnership with Baytal Rihaa</span><span>Registration and documentation systems partner: ISEYC</span><Link href="/staff">Staff access</Link></footer>
+      <footer className="reflection-footer"><span>Empower with Hafsat · From Girlhood to Greatness</span><span>In partnership with Baytal Rihaa</span><span>Registration and documentation systems partner: ISEYC</span><Link href="/30-day">30-day reflection</Link><Link href="/staff">Staff access</Link></footer>
     </main>
   );
 }
