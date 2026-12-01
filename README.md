@@ -63,25 +63,21 @@ Automated browser QA includes a 360px mobile-width overflow check. Manual review
 - Offline registration/check-in queueing is not implemented.
 - CSV export covers the currently loaded page, not every database row.
 
-## Deployment status — 28 November 2026
+## Deployment status — 1 December 2026
 
-- Dedicated Vercel project: `from-girlhood-to-greatness`.
-- Canonical domain: `https://fromgirlhoodtogreatness.vercel.app`.
-- The production domain remains on the older deployment: `/api/register` reports `configured: false`; `/api/health/notion` returns HTTP 503 and Notion unconfigured.
-- The standalone Vercel project remains paused (`live: false`).
-- The existing `NOTION_API_KEY` is encrypted but still has `config` visibility and Vercel's `readable-secret` warning. Change its visibility to **Sensitive** in Vercel, preserving the existing value and Preview + Production targets. Do not rotate or expose it.
-- `REGISTER_PASSCODE` and `SESSION_SECRET` are already Sensitive.
-- PR #2 remains open and unmerged. The production domain has not been promoted, redeployed or unpaused.
+- Active public service: Render web service `from-girlhood-to-greatness` at https://from-girlhood-to-greatness.onrender.com.
+- Render is connected to this repository and configured to deploy from `feat/gtg-second-edition-review-build` with automatic deploys enabled.
+- The Reflection Room change was merged through PR #3 as commit `8ad09bec25f60079b9d1436d126f3f785ad3a979`.
+- At the last deployment check, Render still reported the 28 November deployment (`37305b4a010ae58c83b5ca0f40d0da0959c83714`) as live and had not yet recorded a deployment for the merge commit. Do not assume the public URL has updated until a matching Render deploy is live and the routes are checked.
+- CI passed dependency/security checks, TypeScript, lint, production build and all seven Playwright tests on the merged change.
+- The live Notion database schema is extended in place. No test submissions were written to production.
 
-## Remaining owner-only release gates
+## Remaining live acceptance
 
-1. Change the existing `NOTION_API_KEY` to Sensitive visibility in Vercel without rotating or exposing its value.
-2. Complete authenticated staff acceptance using the owner-held passcode: login, search, filters, pagination, walk-in, check-in, CSV and sign-out. The passcode must not be shared in chat or logs.
-3. Complete manual visual review on a physical mobile device and desktop.
-4. After those gates, issue a separate explicit production deployment instruction.
-
-The existing ISEYC × TIRNGAN application, data, credentials and domain must remain untouched.
-
+1. Confirm Render deploys the merged commit and the public homepage, legacy redirect and `/30-day` route respond correctly.
+2. Complete an owner-authorised live Notion submission and confirm it appears in `/staff/reflections`; no synthetic production record has been created.
+3. Complete the final visual review on a physical mobile device and desktop.
+4. Keep the existing ISEYC × TIRNGAN application, data, credentials and domain untouched.
 
 ## Post-event Reflection Room milestone
 
@@ -94,4 +90,4 @@ The existing ISEYC × TIRNGAN application, data, credentials and domain must rem
 - The existing GTG Feedback data source was extended in place; existing fields and records were preserved. No new database or paid service was introduced.
 - /api/staff/feedback requires the existing signed staff session and returns anonymous reflection content only.
 - Staff reflection review is separate from guest registration operations and supports CSV export.
-- Work is isolated on feat/gtg-reflection-room; it does not merge the earlier release-candidate PR or deploy production.
+- The Reflection Room milestone was merged through PR #3 into the Render deployment branch. Live rollout is only confirmed when Render reports the merge commit as live.
