@@ -8,7 +8,7 @@ type Reflection = {
   nextAction: string; suggestions: string; futureTopics: string; testimonial: string;
   testimonialConsent: boolean; followUpConsent: boolean;
 };
-function csv(value: string | number | boolean) { const raw = String(value ?? ""); const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g, '""') + '"'; }
+function csv(value: string | number | boolean) { const raw = String(value ?? ""); const safe = /^[\s]*[=+@-]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g, '""') + '"'; }
 
 export function ReflectionReview() {
   const [items, setItems] = useState<Reflection[]>([]);
