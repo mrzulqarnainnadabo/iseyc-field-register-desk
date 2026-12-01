@@ -28,7 +28,7 @@ export function ReflectionReview() {
     finally { setLoading(false); }
   }
   useEffect(() => { void load(); }, []);
-  const average = useMemo(() => items.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [items]);
+  const initialReflections = items.filter((x) => !x.followUpSubmissionId);\n  const average = useMemo(() => initialReflections.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [initialReflections]);
   const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);
   const followUps = items.filter((x) => x.followUpSubmissionId);
   function exportCsv() {
@@ -43,11 +43,11 @@ export function ReflectionReview() {
   return (
     <div className="reflection-review">
       <div className="reflection-review-head"><div><p className="eyebrow">Empower with Hafsat · Restricted</p><h1>Attendee reflections</h1><p>Anonymous responses from the Reflection Room. Public sharing permission is tracked separately.</p></div><div className="reflection-review-actions"><button className="button button-outline" onClick={() => void load()}>↻ Refresh</button><button className="button button-primary" onClick={exportCsv} disabled={!items.length}>Export CSV ↗</button></div></div>
-      <div className="reflection-review-metrics"><article><span>REFLECTIONS</span><strong>{items.length}</strong></article><article><span>AVERAGE RATING</span><strong>{items.length && average ? average.toFixed(1) + "/5" : "—"}</strong></article><article><span>APPROVED TESTIMONIALS</span><strong>{testimonials.length}</strong></article><article><span>30-DAY INTEREST</span><strong>{items.filter((x) => x.followUpConsent).length}</strong></article><article><span>30-DAY RETURNS</span><strong>{followUps.length}</strong></article></div>
+      <div className="reflection-review-metrics"><article><span>REFLECTIONS</span><strong>{initialReflections.length}</strong></article><article><span>AVERAGE RATING</span><strong>{items.length && average ? average.toFixed(1) + "/5" : "—"}</strong></article><article><span>APPROVED TESTIMONIALS</span><strong>{testimonials.length}</strong></article><article><span>30-DAY INTEREST</span><strong>{items.filter((x) => x.followUpConsent).length}</strong></article><article><span>30-DAY RETURNS</span><strong>{followUps.length}</strong></article></div>
       {items.length === 0 ? <div className="reflection-review-empty"><h2>No reflections yet.</h2><p>New anonymous submissions will appear here after they are saved.</p></div> :
         <div className="reflection-review-list">{items.map((x,index) => <article className="reflection-review-item" key={x.id}>
           <button className="reflection-review-toggle" onClick={() => setExpanded(expanded === x.id ? null : x.id)} aria-expanded={expanded === x.id}>
-            <span><small>REFLECTION {String(items.length-index).padStart(3,"0")} · {new Date(x.createdAt).toLocaleDateString()}</small><strong>{x.rating ? "Rated "+x.rating+" / 5" : "No rating"} <i>·</i> {x.whatLanded.length ? x.whatLanded.slice(0,2).join(", ") : "Written reflection"}</strong></span><span>{expanded === x.id ? "−" : "+"}</span>
+            <span><small>{x.followUpSubmissionId ? "30-DAY RETURN" : "REFLECTION"} {String(items.length-index).padStart(3,"0")} · {new Date(x.createdAt).toLocaleDateString()}</small><strong>{x.rating ? "Rated "+x.rating+" / 5" : "No rating"} <i>·</i> {x.whatLanded.length ? x.whatLanded.slice(0,2).join(", ") : "Written reflection"}</strong></span><span>{expanded === x.id ? "−" : "+"}</span>
           </button>
           {expanded === x.id && <div className="reflection-review-detail">
             {x.biggestTakeaway && <section><h3>Biggest takeaway</h3><p>{x.biggestTakeaway}</p></section>}
