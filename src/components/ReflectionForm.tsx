@@ -61,7 +61,7 @@ export function ReflectionForm() {
       <a className="reflection-text-link" href="https://shooterphotography76.pixieset.com/empowerwithhafsa/" target="_blank" rel="noreferrer">Return to the event memories ↗</a>
     </section>
   );
-  const current = steps[step] ?? steps[0];
+  const current = steps[step] ?? steps[0]!;
   return (
     <section className="reflection-flow" aria-labelledby="reflection-question">
       <div className="reflection-progress-head"><span>YOUR REFLECTION</span><span>{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span></div>
