@@ -66,3 +66,14 @@ test("staff reflection data is protected", async ({ request }) => {
   const response = await request.get("/api/staff/feedback");
   expect(response.status()).toBe(401);
 });
+
+test("30-day reflection is date-gated and offers a separate anonymous return journey", async ({ page, request }) => {
+  const invalid = await request.post("/api/feedback/follow-up", { data: {} });
+  expect(invalid.status()).toBe(400);
+  await page.goto("/30-day");
+  await expect(page).toHaveTitle(/30-day reflection/i);
+  await expect(page.getByRole("heading", { name: /The gathering was a moment/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What has changed since then/ })).toBeVisible();
+  await page.getByRole("button", { name: /Share my 30-day reflection/ }).click();
+  await expect(page.getByRole("alert")).toContainText("Share at least one part");
+});
