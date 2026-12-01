@@ -7,6 +7,7 @@ type Reflection = {
   whatNext: string[]; whatNextNote: string; biggestTakeaway: string; personalDiscovery: string;
   nextAction: string; suggestions: string; futureTopics: string; testimonial: string;
   testimonialConsent: boolean; followUpConsent: boolean;
+  followUpReflection: string; followUpActionUpdate: string; followUpObstacles: string; followUpSupportNeeded: string; followUpSubmissionId: string;
 };
 function csv(value: string | number | boolean) { const raw = String(value ?? ""); const safe = /^[\s]*[=+@-]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g, '""') + '"'; }
 
@@ -28,10 +29,10 @@ export function ReflectionReview() {
   }
   useEffect(() => { void load(); }, []);
   const average = useMemo(() => items.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [items]);
-  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);\n  const followUps = items.filter((x) => x.followUpCreatedAt);
+  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);\n  const followUps = items.filter((x) => x.followUpSubmissionId);
   function exportCsv() {
     const headings = ["Submitted","Rating","What stayed","Biggest takeaway","Personal discovery","Next action","What landed note","What next","What next note","Suggestions","Future topics","Testimonial","Testimonial consent","30-day reflection interest","30-day follow-up submitted","30-day reflection","30-day action update","30-day obstacles","30-day support needed"];
-    const rows = items.map((x) => [x.createdAt,x.rating ?? "",x.whatLanded.join("; "),x.biggestTakeaway,x.personalDiscovery,x.nextAction,x.whatLandedNote,x.whatNext.join("; "),x.whatNextNote,x.suggestions,x.futureTopics,x.testimonial,x.testimonialConsent,x.followUpConsent,Boolean(x.followUpCreatedAt),x.followUpReflection,x.followUpActionUpdate,x.followUpObstacles,x.followUpSupportNeeded]);
+    const rows = items.map((x) => [x.createdAt,x.rating ?? "",x.whatLanded.join("; "),x.biggestTakeaway,x.personalDiscovery,x.nextAction,x.whatLandedNote,x.whatNext.join("; "),x.whatNextNote,x.suggestions,x.futureTopics,x.testimonial,x.testimonialConsent,x.followUpConsent,Boolean(x.followUpSubmissionId),x.followUpReflection,x.followUpActionUpdate,x.followUpObstacles,x.followUpSupportNeeded]);
     const blob = new Blob(["\uFEFF" + [headings,...rows].map((r) => r.map(csv).join(",")).join("\r\n")], { type:"text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download="gtg-reflections-"+new Date().toISOString().slice(0,10)+".csv"; a.click(); URL.revokeObjectURL(url);
   }
