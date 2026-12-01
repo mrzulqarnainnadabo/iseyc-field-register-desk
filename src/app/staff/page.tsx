@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { StaffDesk } from "@/components/StaffDesk";
 import "./staff.css";
+import "./reflections/reflections.css";
 
 export const metadata = { title: "Staff access", robots: { index: false, follow: false } };
 
