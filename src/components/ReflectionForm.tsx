@@ -86,7 +86,7 @@ export function ReflectionForm() {
         {step === 5 && <>
           <label className="reflection-field"><span>Your testimonial <small>Optional</small></span><textarea rows={4} maxLength={1200} value={answers.testimonial} onChange={(e) => set("testimonial", e.target.value)} placeholder="This gathering meant…" /></label>
           <label className="reflection-consent"><input type="checkbox" checked={answers.testimonialConsent} onChange={(e) => set("testimonialConsent", e.target.checked)} /><span><strong>I give permission</strong> for Empower with Hafsat to share this testimonial publicly. I understand it may be shared without my name.</span></label>
-          <label className="reflection-consent"><input type="checkbox" checked={answers.followUpConsent} onChange={(e) => set("followUpConsent", e.target.checked)} /><span>I would like to revisit my growth in a 30-day reflection. <small>This form is anonymous, so we cannot contact you. The reflection link can be revisited later.</small></span></label>
+          <label className="reflection-consent"><input type="checkbox" checked={answers.followUpConsent} onChange={(e) => set("followUpConsent", e.target.checked)} /><span>I would like a 30-day reflection prompt to be made available. <small>This form is anonymous, so we cannot contact you. You can return to this site in 30 days.</small></span></label>
         </>}
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}
