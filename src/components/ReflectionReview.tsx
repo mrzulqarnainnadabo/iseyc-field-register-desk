@@ -29,11 +29,13 @@ export function ReflectionReview() {
   }
   useEffect(() => { void load(); }, []);
   const average = useMemo(() => items.filter((x) => x.rating !== null).reduce((sum, x, _, a) => sum + (x.rating || 0) / a.length, 0), [items]);
-  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);\n  const followUps = items.filter((x) => x.followUpSubmissionId);
+  const testimonials = items.filter((x) => x.testimonial.trim() && x.testimonialConsent);
+  const followUps = items.filter((x) => x.followUpSubmissionId);
   function exportCsv() {
     const headings = ["Submitted","Rating","What stayed","Biggest takeaway","Personal discovery","Next action","What landed note","What next","What next note","Suggestions","Future topics","Testimonial","Testimonial consent","30-day reflection interest","30-day follow-up submitted","30-day reflection","30-day action update","30-day obstacles","30-day support needed"];
     const rows = items.map((x) => [x.createdAt,x.rating ?? "",x.whatLanded.join("; "),x.biggestTakeaway,x.personalDiscovery,x.nextAction,x.whatLandedNote,x.whatNext.join("; "),x.whatNextNote,x.suggestions,x.futureTopics,x.testimonial,x.testimonialConsent,x.followUpConsent,Boolean(x.followUpSubmissionId),x.followUpReflection,x.followUpActionUpdate,x.followUpObstacles,x.followUpSupportNeeded]);
-    const blob = new Blob(["\uFEFF" + [headings,...rows].map((r) => r.map(csv).join(",")).join("\r\n")], { type:"text/csv;charset=utf-8" });
+    const blob = new Blob(["\uFEFF" + [headings,...rows].map((r) => r.map(csv).join(",")).join("\r
+")], { type:"text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download="gtg-reflections-"+new Date().toISOString().slice(0,10)+".csv"; a.click(); URL.revokeObjectURL(url);
   }
   if (loading) return <div className="reflection-review-state">Loading anonymous reflections…</div>;
@@ -56,7 +58,11 @@ export function ReflectionReview() {
             {x.whatNextNote && <section><h3>Further thoughts</h3><p>{x.whatNextNote}</p></section>}
             {x.suggestions && <section><h3>Suggestions</h3><p>{x.suggestions}</p></section>}
             {x.futureTopics && <section><h3>Future topics</h3><p>{x.futureTopics}</p></section>}
-            {x.followUpReflection && <section><h3>30-day reflection</h3><p>{x.followUpReflection}</p></section>}\n            {x.followUpActionUpdate && <section><h3>30-day action update</h3><p>{x.followUpActionUpdate}</p></section>}\n            {x.followUpObstacles && <section><h3>30-day obstacles</h3><p>{x.followUpObstacles}</p></section>}\n            {x.followUpSupportNeeded && <section><h3>30-day support needed</h3><p>{x.followUpSupportNeeded}</p></section>}\n            {x.testimonial && <section><h3>Testimonial <span className={x.testimonialConsent ? "consent-approved" : "consent-private"}>{x.testimonialConsent ? "Approved for public sharing" : "Private — not approved for public sharing"}</span></h3><p>{x.testimonial}</p></section>}
+            {x.followUpReflection && <section><h3>30-day reflection</h3><p>{x.followUpReflection}</p></section>}
+            {x.followUpActionUpdate && <section><h3>30-day action update</h3><p>{x.followUpActionUpdate}</p></section>}
+            {x.followUpObstacles && <section><h3>30-day obstacles</h3><p>{x.followUpObstacles}</p></section>}
+            {x.followUpSupportNeeded && <section><h3>30-day support needed</h3><p>{x.followUpSupportNeeded}</p></section>}
+            {x.testimonial && <section><h3>Testimonial <span className={x.testimonialConsent ? "consent-approved" : "consent-private"}>{x.testimonialConsent ? "Approved for public sharing" : "Private — not approved for public sharing"}</span></h3><p>{x.testimonial}</p></section>}
             <p className="reflection-review-footnote">30-day reflection interest: {x.followUpConsent ? "Yes" : "No"} · Anonymous submission; no contact details collected.</p>
           </div>}
         </article>)}</div>}
