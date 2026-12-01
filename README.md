@@ -1,6 +1,6 @@
-# From Girlhood to Greatness — Second Edition
+# From Girlhood to Greatness — The Reflection Room
 
-A standalone event website and restricted event-day registration/check-in workspace for **Empower with Hafsat**.
+A standalone post-event reflection experience and restricted operations workspace for **Empower with Hafsat**. The public homepage is now The Reflection Room; the original registration and check-in APIs remain available for historical event operations.
 
 ## Approved event information
 
@@ -16,9 +16,10 @@ This is an independent event platform. ISEYC is the systems partner, not the eve
 
 ## Application surfaces
 
-- `/` — public event information and registration.
-- `/feedback` — anonymous post-event feedback.
-- `/staff` — restricted staff access, guest search, filters, cursor pagination, check-in, walk-in capture, CSV export and sign-out.
+- `/` — public Reflection Room: event memories, guided anonymous reflection and testimonial consent.
+- `/feedback` — legacy link redirects to the Reflection Room.
+- `/staff` — restricted guest operations and sign-in.
+- `/staff/reflections` — authenticated reflection review, consent-aware testimonial review and CSV export.
 - `/api/health/notion` — Notion integration health.
 - `/api/register`, `/api/feedback`, `/api/staff/*` — server routes.
 
@@ -80,3 +81,17 @@ Automated browser QA includes a 360px mobile-width overflow check. Manual review
 4. After those gates, issue a separate explicit production deployment instruction.
 
 The existing ISEYC × TIRNGAN application, data, credentials and domain must remain untouched.
+
+
+## Post-event Reflection Room milestone
+
+- Public identity remains **Empower with Hafsat**; Baytal Rihaa is the event partner and ISEYC is credited only as registration/documentation systems partner.
+- The supplied Pixieset gallery is linked directly: https://shooterphotography76.pixieset.com/empowerwithhafsa/.
+- The guided reflection takes one question at a time, shows progress, supports mobile layouts and does not request attendee names or contact details.
+- Reflections capture takeaways, personal discoveries, intended next actions, experience rating, what resonated, suggestions and future topic requests.
+- Testimonials are optional. The database records a separate explicit consent checkbox; staff must not publish testimonials without it.
+- Anonymous interest in a 30-day reflection is recorded, but no reminder/contact workflow is implied because no identifying contact details are collected.
+- The existing GTG Feedback data source was extended in place; existing fields and records were preserved. No new database or paid service was introduced.
+- /api/staff/feedback requires the existing signed staff session and returns anonymous reflection content only.
+- Staff reflection review is separate from guest registration operations and supports CSV export.
+- Work is isolated on feat/gtg-reflection-room; it does not merge the earlier release-candidate PR or deploy production.
