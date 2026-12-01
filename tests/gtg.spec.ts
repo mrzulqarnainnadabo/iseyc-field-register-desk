@@ -8,7 +8,7 @@ test("public homepage is the branded post-event Reflection Room", async ({ page 
   await expect(page.getByRole("link", { name: /Revisit the memories/ }).first()).toHaveAttribute("href", "https://shooterphotography76.pixieset.com/empowerwithhafsa/");
   await expect(page.getByRole("link", { name: /Open the event gallery/ })).toHaveAttribute("href", "https://shooterphotography76.pixieset.com/empowerwithhafsa/");
   await expect(page.getByRole("heading", { name: /Make space for.*what comes next/i })).toBeVisible();
-  await expect(page.getByText("Her experience · Her growth · Her voice")).toHaveCount(0);
+  await expect(page.getByText("HER EXPERIENCE · HER GROWTH · HER VOICE")).toBeVisible();
   await expect(page.getByRole("link", { name: /Staff access/ })).toBeVisible();
 });
 
