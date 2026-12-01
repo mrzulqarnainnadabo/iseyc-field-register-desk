@@ -1,7 +1,7 @@
 import "server-only";
 import { Client } from "@notionhq/client";
 import { GTG } from "./gtg-config";
-import type { RegistrationInput, FeedbackInput } from "./gtg-validation";
+import type { RegistrationInput, FeedbackInput, FollowUpInput } from "./gtg-validation";
 
 let notionClient: Client | undefined;
 function env(name: string): string {
@@ -97,6 +97,31 @@ export async function createFeedback(input: FeedbackInput) {
       Testimonial: { rich_text: richText(input.testimonial) },
       "Testimonial Consent": { checkbox: input.testimonialConsent },
       "30-Day Follow-up Consent": { checkbox: input.followUpConsent },
+    },
+  });
+  return { duplicate: false };
+}
+
+
+export async function createFollowUp(input: FollowUpInput) {
+  const api = notion();
+  const databaseId = feedbackDbId();
+  const existing = await api.databases.query({
+    database_id: databaseId,
+    filter: { property: "30-Day Follow-up Submission ID", rich_text: { equals: input.clientSubmissionId } },
+    page_size: 1,
+  });
+  if (existing.results.length) return { duplicate: true };
+  await api.pages.create({
+    parent: { database_id: databaseId },
+    properties: {
+      Name: { title: [{ text: { content: "30-day reflection — " + new Date().toISOString().slice(0, 10) } }] },
+      Event: { rich_text: [{ text: { content: GTG.eventName } }] },
+      "30-Day Follow-up Submission ID": { rich_text: [{ text: { content: input.clientSubmissionId } }] },
+      "30-Day Reflection": { rich_text: richText(input.reflection) },
+      "30-Day Action Update": { rich_text: richText(input.actionUpdate) },
+      "30-Day Obstacles": { rich_text: richText(input.obstacles) },
+      "30-Day Support Needed": { rich_text: richText(input.supportNeeded) },
     },
   });
   return { duplicate: false };
