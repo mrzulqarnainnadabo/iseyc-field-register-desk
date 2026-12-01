@@ -3,6 +3,8 @@ import { test, expect } from "@playwright/test";
 test("public homepage is the branded post-event Reflection Room", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/The Reflection Room/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://from-girlhood-to-greatness.onrender.com");
   await expect(page.getByRole("heading", { name: /The gathering has ended.*Your journey hasn’t/i })).toBeVisible();
   await expect(page.getByText(/Accepting My Greatness — From Becoming Her to Believing in Her/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Revisit the memories/ }).first()).toHaveAttribute("href", "https://shooterphotography76.pixieset.com/empowerwithhafsa/");
