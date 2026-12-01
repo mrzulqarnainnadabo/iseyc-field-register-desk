@@ -5,6 +5,8 @@ import { FollowUpForm } from "@/components/FollowUpForm";
 const opensAt = new Date("2026-12-29T00:00:00+01:00");
 const isOpen = process.env.GTG_CI_MODE === "1" || Date.now() >= opensAt.getTime();
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Your 30-day reflection",
   description: "Return to the intention you carried from From Girlhood to Greatness and reflect on the month since.",
