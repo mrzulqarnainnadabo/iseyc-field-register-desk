@@ -65,6 +65,9 @@ export async function createRegistration(input: RegistrationInput, channel: "Onl
   return { duplicate: null, pageId: page.id };
 }
 
+function richText(value: string) {
+  return value ? [{ type: "text", text: { content: value.slice(0, 1900) } }] : [];
+}
 export async function createFeedback(input: FeedbackInput) {
   const api = notion();
   const databaseId = feedbackDbId();
@@ -78,17 +81,63 @@ export async function createFeedback(input: FeedbackInput) {
   await api.pages.create({
     parent: { database_id: databaseId },
     properties: {
-      Name: { title: [{ text: { content: "Anonymous feedback — " + new Date().toISOString().slice(0, 10) } }] },
+      Name: { title: [{ text: { content: "Anonymous reflection — " + new Date().toISOString().slice(0, 10) } }] },
       "Client Submission ID": { rich_text: [{ text: { content: input.clientSubmissionId } }] },
       Event: { rich_text: [{ text: { content: GTG.eventName } }] },
       "Overall Rating": { number: input.rating },
       "What Landed": { multi_select: input.whatLanded.map((name) => ({ name })) },
-      "What Landed Note": { rich_text: input.whatLandedNote ? [{ text: { content: input.whatLandedNote } }] : [] },
+      "What Landed Note": { rich_text: richText(input.whatLandedNote) },
       "What I Need Next": { multi_select: input.whatNext.map((name) => ({ name })) },
-      "Need Next Note": { rich_text: input.whatNextNote ? [{ text: { content: input.whatNextNote } }] : [] },
+      "Need Next Note": { rich_text: richText(input.whatNextNote) },
+      "Biggest Takeaway": { rich_text: richText(input.biggestTakeaway) },
+      "Personal Discovery": { rich_text: richText(input.personalDiscovery) },
+      "Next Action": { rich_text: richText(input.nextAction) },
+      Suggestions: { rich_text: richText(input.suggestions) },
+      "Future Topics": { rich_text: richText(input.futureTopics) },
+      Testimonial: { rich_text: richText(input.testimonial) },
+      "Testimonial Consent": { checkbox: input.testimonialConsent },
+      "30-Day Follow-up Consent": { checkbox: input.followUpConsent },
     },
   });
   return { duplicate: false };
+}
+
+export type FeedbackRecord = {
+  id: string; createdAt: string; rating: number | null; whatLanded: string[]; whatLandedNote: string;
+  whatNext: string[]; whatNextNote: string; biggestTakeaway: string; personalDiscovery: string;
+  nextAction: string; suggestions: string; futureTopics: string; testimonial: string;
+  testimonialConsent: boolean; followUpConsent: boolean;
+};
+export async function listFeedback(): Promise<FeedbackRecord[]> {
+  const api = notion();
+  const records: FeedbackRecord[] = [];
+  let cursor: string | undefined;
+  do {
+    const response = await api.databases.query({ database_id: feedbackDbId(), page_size: 100, ...(cursor ? { start_cursor: cursor } : {}), sorts: [{ timestamp: "created_time", direction: "descending" }] });
+    for (const page of response.results) {
+      if (!("properties" in page)) continue;
+      const p = page.properties as Record<string, any>;
+      const text = (value: any) => (value || []).map((part: any) => part.plain_text || part.text?.content || "").join("");
+      records.push({
+        id: page.id, createdAt: page.created_time,
+        rating: p["Overall Rating"]?.number ?? null,
+        whatLanded: (p["What Landed"]?.multi_select || []).map((v: any) => v.name),
+        whatLandedNote: text(p["What Landed Note"]?.rich_text),
+        whatNext: (p["What I Need Next"]?.multi_select || []).map((v: any) => v.name),
+        whatNextNote: text(p["Need Next Note"]?.rich_text),
+        biggestTakeaway: text(p["Biggest Takeaway"]?.rich_text),
+        personalDiscovery: text(p["Personal Discovery"]?.rich_text),
+        nextAction: text(p["Next Action"]?.rich_text),
+        suggestions: text(p.Suggestions?.rich_text),
+        futureTopics: text(p["Future Topics"]?.rich_text),
+        testimonial: text(p.Testimonial?.rich_text),
+        testimonialConsent: Boolean(p["Testimonial Consent"]?.checkbox),
+        followUpConsent: Boolean(p["30-Day Follow-up Consent"]?.checkbox),
+      });
+    }
+    cursor = response.has_more ? response.next_cursor || undefined : undefined;
+  } while (cursor);
+  return records;
 }
 
 export async function searchRegistrations(query: string, cursor?: string) {
