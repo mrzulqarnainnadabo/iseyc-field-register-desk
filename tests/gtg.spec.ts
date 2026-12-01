@@ -75,5 +75,5 @@ test("30-day reflection is date-gated and offers a separate anonymous return jou
   await expect(page.getByRole("heading", { name: /The gathering was a moment/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /What has changed since then/ })).toBeVisible();
   await page.getByRole("button", { name: /Share my 30-day reflection/ }).click();
-  await expect(page.getByRole("alert")).toContainText("Share at least one part");
+  await expect(page.getByRole("alert")).toContainText("Share at least one part");\n  await page.setViewportSize({ width: 360, height: 800 });\n  const widths = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));\n  expect(widths.document).toBeLessThanOrEqual(widths.viewport);
 });
