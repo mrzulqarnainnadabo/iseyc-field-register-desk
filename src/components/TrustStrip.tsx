@@ -36,7 +36,7 @@ export function TrustStrip() {
             <h2 className="text-sm font-extrabold tracking-[-0.02em] text-desk-ink sm:text-[0.96rem]">
               A field desk you can trust
             </h2>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-desk-ink/55 sm:text-sm">
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-desk-ink/75 sm:text-sm">
               {COPY.trustStrip}
             </p>
           </div>
@@ -56,7 +56,7 @@ export function TrustStrip() {
                 {item.title}
               </p>
             </div>
-            <p className="mt-2 pl-[37px] text-[0.72rem] leading-5 text-desk-ink/50">
+            <p className="mt-2 pl-[37px] text-[0.72rem] leading-5 text-desk-ink/75">
               {item.body}
             </p>
           </div>
