@@ -110,7 +110,7 @@ function DeskInner({ passcode }: { passcode: string }) {
           className={`flex-1 rounded-lg px-3 py-2.5 text-sm font-bold transition ${
             homeTab === "desk"
               ? "bg-desk-green text-white shadow-sm"
-              : "text-desk-ink/55 hover:text-desk-ink"
+              : "text-desk-ink/75 hover:text-desk-ink"
           }`}
         >
           Field desk
@@ -121,7 +121,7 @@ function DeskInner({ passcode }: { passcode: string }) {
           className={`flex-1 rounded-lg px-3 py-2.5 text-sm font-bold transition ${
             homeTab === "insights"
               ? "bg-desk-green text-white shadow-sm"
-              : "text-desk-ink/55 hover:text-desk-ink"
+              : "text-desk-ink/75 hover:text-desk-ink"
           }`}
         >
           Insights
@@ -136,7 +136,7 @@ function DeskInner({ passcode }: { passcode: string }) {
             <h2 className="text-lg font-extrabold tracking-tight text-desk-ink sm:text-xl">
               Community Outreach Desk
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-desk-ink/60">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-desk-ink/75">
               Capture structured community information securely and consistently.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:mx-auto sm:max-w-xs">
@@ -152,14 +152,14 @@ function DeskInner({ passcode }: { passcode: string }) {
               <button
                 type="button"
                 onClick={() => void loadSessions()}
-                className="text-xs font-semibold text-desk-ink/45 underline underline-offset-2 hover:text-desk-ink"
+                className="text-xs font-semibold text-desk-ink/75 underline underline-offset-2 hover:text-desk-ink"
               >
                 Refresh
               </button>
             </div>
 
             {loading && (
-              <p className="py-6 text-center text-sm text-desk-ink/45">Loading sessions…</p>
+              <p className="py-6 text-center text-sm text-desk-ink/75">Loading sessions…</p>
             )}
 
             {loadError && (
@@ -167,7 +167,7 @@ function DeskInner({ passcode }: { passcode: string }) {
             )}
 
             {!loading && !loadError && sessions.length === 0 && (
-              <p className="py-6 text-center text-sm text-desk-ink/45">{COPY.emptySessionsBody}</p>
+              <p className="py-6 text-center text-sm text-desk-ink/75">{COPY.emptySessionsBody}</p>
             )}
 
             {!loading && sessions.length > 0 && (
@@ -181,7 +181,7 @@ function DeskInner({ passcode }: { passcode: string }) {
                     <li key={s.id} className="flex items-center justify-between gap-3 py-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-desk-ink">{label}</p>
-                        <p className="mt-0.5 text-xs text-desk-ink/45">
+                        <p className="mt-0.5 text-xs text-desk-ink/75">
                           {[s.state, s.lga, s.date].filter(Boolean).join(" · ")}
                         </p>
                       </div>
